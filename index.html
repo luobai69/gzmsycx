@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食在广州 - 登录/注册</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <!-- 登录表单 -->
+            <div id="loginForm">
+                <h2 class="login-title">食在广州</h2>
+                <input type="text" class="login-input" id="username" placeholder="账户">
+                <input type="password" class="login-input" id="password" placeholder="密码">
+                
+                <div class="login-buttons">
+                    <button class="login-btn" id="loginBtn">登录</button>
+                    <button class="register-btn" id="showRegisterBtn">注册</button>
+                </div>
+                
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox" id="rememberMe"> 记住密码
+                    </label>
+                    <a href="#" class="forgot-password" id="forgotPassword">忘记密码？</a>
+                </div>
+            </div>
+            
+            <!-- 注册表单 (默认隐藏) -->
+            <div id="registerForm" style="display: none;">
+                <h2 class="login-title">注册账号</h2>
+                <input type="text" class="login-input" id="regUsername" placeholder="请输入账户">
+                <input type="password" class="login-input" id="regPassword" placeholder="请输入密码">
+                <input type="password" class="login-input" id="regConfirmPassword" placeholder="确认密码">
+                
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox" id="showPassword"> 显示密码
+                    </label>
+                </div>
+                
+                <button class="complete-register-btn" id="completeRegisterBtn">完成注册</button>
+                <div class="back-to-login">
+                    <a href="#" id="backToLogin">返回登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
