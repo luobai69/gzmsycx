@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食在广州 - AI智能客服</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="chat-page">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🤖 AI智能客服 - 食在广州</h1>
+            <button class="close-btn" id="closeBtn">×</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <!-- 初始欢迎消息 -->
+            <div class="message bot">
+                <div class="message-content">
+                    您好！我是食在广州的AI智能客服，我可以为您提供：
+                    <br><br>
+                    🍽️ <strong>餐厅推荐</strong> - 根据您的口味推荐餐厅
+                    <br>
+                    📍 <strong>美食导航</strong> - 帮您找到最佳美食路线
+                    <br>
+                    💰 <strong>优惠信息</strong> - 提供最新餐厅优惠
+                    <br>
+                    🌟 <strong>特色介绍</strong> - 介绍粤菜文化和历史
+                    <br><br>
+                    有什么我可以帮助您的吗？
+                    <div class="message-time" id="welcomeTime"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <div class="input-container">
+                <input type="text" class="message-input" id="messageInput" 
+                       placeholder="输入您的问题..." autocomplete="off">
+                <button class="send-btn" id="sendBtn">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>

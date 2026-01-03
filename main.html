@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食在广州 - 主页面</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主页面 -->
+    <div class="main-container" id="mainPage">
+        <!-- 顶部固定导航栏 - 修改后 -->
+        <div class="header">
+            <div class="header-right">
+                <button class="logout-btn" id="logoutBtn">退出登录</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- 欢迎页 -->
+            <section class="fullscreen-section welcome-section" id="welcomePage">
+                <div class="welcome-content">
+                    <h1 class="main-title">食在广州</h1>
+                    <p class="subtitle">探索羊城美食，品味广府文化</p>
+                    <div class="scroll-hint">
+                        <span>向下滑动探索更多</span>
+                        <div class="arrow-down">↓</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 功能网格页 -->
+            <section class="fullscreen-section grid-section" id="gridPage">
+                <div class="grid-container">
+                    <div class="features-grid" id="featureGrid">
+                        <!-- 4个板块 -->
+                        <div class="feature-item animate-fade-in" data-feature="粤菜历史">
+                            <div class="feature-icon">📖</div>
+                            <h3>故事地图</h3>
+                            <p>了解广州美食发展史，查看餐厅探店地图</p>
+                        </div>
+
+                        <div class="feature-item animate-fade-in" data-feature="餐厅搜索">
+                            <div class="feature-icon">🍽️</div>
+                            <h3>餐厅筛选</h3>
+                            <p>按餐厅类型、区域筛选心仪餐厅</p>
+                        </div>
+
+                        <div class="feature-item animate-fade-in" data-feature="AI推荐">
+                            <div class="feature-icon">🤖</div>
+                            <h3>AI客服</h3>
+                            <p>咨询网页功能，智能推荐餐厅</p>
+                        </div>
+                        
+                        <div class="feature-item animate-fade-in" data-feature="个人中心">
+                            <div class="feature-icon">👤</div>
+                            <h3>个人中心</h3>
+                            <p>查看个人信息和收藏餐厅</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

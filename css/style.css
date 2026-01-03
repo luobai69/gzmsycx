@@ -1,0 +1,1475 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    overflow-x: hidden; /* 防横向滚动 */
+}
+
+/* 登录页面样式 */
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('../images/登录背景.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.login-box {
+    width: 400px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1c77ac;
+    font-size: 28px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.login-input:hover {
+    border-color: #1c77ac;
+    box-shadow: 0 0 8px rgba(28, 119, 172, 0.4);
+    background-color: #f8fdff;
+}
+
+.login-input:focus {
+    border-color: #1c77ac;
+    box-shadow: 0 0 8px rgba(28, 119, 172, 0.6);
+    outline: none;
+    background-color: #f8fdff;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #1c77ac;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #3a9bd9;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.forgot-password {
+    color: #1c77ac;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* 主页面 */
+.main-container {
+    width: 100%;
+    position: relative;
+    /* 移除min-height，让内容决定高度(没用)*/
+}
+
+/* 顶部导航栏 */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1); /* 浅透 */
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* 白色条？？？？？ */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    animation: header-fade-in 0.5s ease;
+}
+
+@keyframes header-fade-in {
+    from { opacity: 0.99; }
+    to { opacity: 1; }
+}
+
+/* 导航容器-个人中心 */
+.nav {
+    display: flex;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+/* 移除原来的导航容器样式 */
+.nav {
+    display: none; /* 隐藏导航容器 */
+}
+
+/* 右侧容器 */
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    font-size: 16px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 退出登录 */
+.logout-btn {
+    background-color: rgba(231, 76, 60, 0.8);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.logout-btn:hover {
+    background-color: rgba(192, 57, 43, 0.9);
+}
+
+.fullscreen-section {
+    width: 100%;
+    /* 移除min-height计算，直接使用100vh */
+    min-height: 100vh; /* 改为100vh */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px 0;
+}
+
+/* 欢迎页面 */
+.welcome-section {
+    background: url('../images/登录背景.png') no-repeat center center fixed;
+    background-size: cover;
+    color: rgb(255, 255, 255);
+    text-align: center;
+}
+
+.welcome-content {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 80px 100px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    max-width: 1000px;
+    width: 80%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-content h1 {
+    font-size: 72px;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}
+
+.welcome-content .subtitle {
+    font-size: 36px;
+    margin-bottom: 50px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* 滚动提示 */
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+.scroll-hint span {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+.arrow-down {
+    font-size: 28px;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+    }
+    40% {
+        transform: translateY(-10px) translateX(-50%);
+    }
+    60% {
+        transform: translateY(-5px) translateX(-50%);
+    }
+}
+
+/* 网格页面 */
+.grid-section {
+    background: url('../images/登录背景.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 网格容器调整 - 使白色透明背景更适配 */
+.grid-container {
+    max-width: 900px; /* 根据新布局调整 */
+    width: 90%;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.85); /* 调整透明度 */
+    border-radius: 20px;
+    backdrop-filter: blur(10px); /* 可增强玻璃质感 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin: 20px auto;
+}
+
+/* 功能网格 - 调整为 2x2 布局 */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 改为2列 */
+    gap: 30px; /* 调整间距 */
+    max-width: 800px; /* 根据新布局调整最大宽度 */
+    margin: 0 auto;
+}
+
+/* 功能项样式优化 */
+.feature-item {
+    background: rgba(255, 255, 255, 0.95); /* 提高白色透明度 */
+    border-radius: 15px;
+    padding: 40px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+    text-align: center;
+    min-height: 220px; /* 统一高度 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-item:hover {
+    background: #e6f2ff;
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-color: #1c77ac;
+}
+
+.feature-icon {
+    font-size: 48px; /* 调整图标大小 */
+    margin-bottom: 20px;
+    color: #1c77ac;
+}
+
+.feature-item h3 {
+    font-size: 22px; /* 调整标题大小 */
+    margin-bottom: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+.feature-item p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* 网格项入场动画 */
+.animate-fade-in {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .welcome-content h1 {
+        font-size: 56px;
+    }
+    
+    .welcome-content .subtitle {
+        font-size: 28px;
+    }
+    
+    .features-grid {
+        gap: 30px;
+    }
+}
+
+/* 响应式调整 - 针对4个项目的优化 */
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* 中等屏幕保持2列 */
+        gap: 25px;
+    }
+    
+    .feature-item {
+        min-height: 200px;
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr; /* 小屏幕显示1列 */
+        gap: 20px;
+        max-width: 400px;
+    }
+    
+    .feature-item {
+        min-height: 180px;
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 15px;
+    }
+    
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .features-grid {
+        gap: 15px;
+    }
+    
+    .feature-item {
+        min-height: 160px;
+        padding: 20px 12px;
+    }
+    
+    .feature-icon {
+        font-size: 34px;
+        margin-bottom: 15px;
+    }
+}
+
+/* 登录/注册按钮容器 */
+.login-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.login-btn {
+    flex: 2;
+    padding: 12px;
+    background-color: #1c77ac;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.register-btn {
+    flex: 1;
+    padding: 12px;
+    background-color: white;
+    color: #1c77ac;
+    border: 2px solid #1c77ac;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.register-btn:hover {
+    background-color: #e6f2ff;
+}
+
+/* 完成注册按钮 */
+.complete-register-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #1c77ac;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.complete-register-btn:hover {
+    background-color: #3a9bd9;
+}
+
+/* 返回登录链接 */
+.back-to-login {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.back-to-login a {
+    color: #1c77ac;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-to-login a:hover {
+    text-decoration: underline;
+}
+
+/* 错误提示 */
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+    display: none;
+}
+
+/* 成功提示 */
+.success-message {
+    color: #27ae60;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+    display: none;
+}
+
+/* ==============================
+   AI聊天页面样式
+   ============================== */
+
+/* 聊天页面整体样式 - 修复全屏布局问题 */
+body.chat-page {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* 聊天容器 - 确保居中且占据合适空间 */
+.chat-container {
+    width: 90%;
+    max-width: 800px;
+    height: 90vh;
+    max-height: 800px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 0 auto;
+}
+
+/* 聊天头部 */
+.chat-header {
+    background: linear-gradient(135deg, #1c77ac 0%, #3a9bd9 100%);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-header h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* 关闭按钮 */
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* 消息区域 - 修复滚动问题 */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+    min-height: 0; /* 重要：防止flex项目溢出 */
+    background-image: 
+        radial-gradient(#e0e0e0 1px, transparent 1px),
+        radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    background-attachment: local;
+}
+
+/* 消息通用样式 */
+.message {
+    margin-bottom: 20px;
+    display: flex;
+    animation: fadeIn 0.3s ease;
+    max-width: 100%;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* 机器人消息 */
+.message.bot {
+    justify-content: flex-start;
+}
+
+/* 用户消息 */
+.message.user {
+    justify-content: flex-end;
+}
+
+/* 消息内容 */
+.message-content {
+    max-width: 70%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    position: relative;
+    line-height: 1.5;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+/* 机器人消息气泡 */
+.bot .message-content {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-top-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 用户消息气泡 */
+.user .message-content {
+    background: linear-gradient(135deg, #1c77ac 0%, #3a9bd9 100%);
+    color: white;
+    border-top-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(28, 119, 172, 0.3);
+}
+
+/* 消息时间 */
+.message-time {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+    text-align: right;
+    opacity: 0.8;
+}
+
+.user .message-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* 输入区域 */
+.chat-input-area {
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+    background: white;
+    flex-shrink: 0;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* 输入框 */
+.message-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+    background: #f8f9fa;
+    min-width: 0; /* 防止输入框溢出 */
+}
+
+.message-input:focus {
+    border-color: #1c77ac;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(28, 119, 172, 0.1);
+}
+
+/* 发送按钮 */
+.send-btn {
+    background: linear-gradient(135deg, #1c77ac 0%, #3a9bd9 100%);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(28, 119, 172, 0.3);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 思考指示器 */
+.thinking-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 15px;
+    width: 100%;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #1c77ac;
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes typing {
+    0%, 80%, 100% { 
+        transform: scale(0); 
+        opacity: 0.5;
+    }
+    40% { 
+        transform: scale(1); 
+        opacity: 1;
+    }
+}
+
+/* 快捷问题按钮 */
+.quick-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.quick-question-btn {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.quick-question-btn:hover {
+    background: #f0f7ff;
+    border-color: #1c77ac;
+    color: #1c77ac;
+    transform: translateY(-2px);
+}
+
+/* 滚动条样式 */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    body.chat-page {
+        padding: 0;
+        background: #f8f9fa;
+    }
+    
+    .chat-container {
+        width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
+    }
+    
+    .chat-header {
+        padding: 15px 20px;
+    }
+    
+    .chat-header h1 {
+        font-size: 18px;
+    }
+    
+    .message-content {
+        max-width: 85%;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    .chat-messages {
+        padding: 15px;
+        background-size: 40px 40px;
+    }
+    
+    .message-input {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+    
+    .send-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .quick-questions {
+        gap: 8px;
+        padding: 0 10px;
+    }
+    
+    .quick-question-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-header {
+        padding: 12px 16px;
+    }
+    
+    .chat-header h1 {
+        font-size: 16px;
+    }
+    
+    .close-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+    
+    .message-content {
+        max-width: 90%;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+    
+    .chat-messages {
+        padding: 12px;
+    }
+    
+    .message-time {
+        font-size: 11px;
+    }
+    
+    .chat-input-area {
+        padding: 15px;
+    }
+    
+    .quick-questions {
+        gap: 5px;
+    }
+    
+    .quick-question-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+
+/* 特殊状态类 */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 小屏幕上的聊天窗口优化 */
+@media (max-height: 600px) {
+    .chat-container {
+        height: 100vh;
+        max-height: 100vh;
+    }
+    
+    .chat-header {
+        padding: 12px 20px;
+    }
+    
+    .chat-messages {
+        padding: 12px;
+    }
+    
+    .chat-input-area {
+        padding: 12px 20px;
+    }
+}
+
+/* ==============================
+   个人中心页面样式
+   ============================== */
+
+/* 个人中心页面基础样式 */
+body.person-page {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 个人中心容器 */
+.person-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 返回按钮 */
+.back-btn {
+    background: white;
+    border: 2px solid #1c77ac;
+    color: #1c77ac;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background: #1c77ac;
+    color: white;
+    transform: translateX(-5px);
+}
+
+/* 主要内容区域 */
+.person-content {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 用户信息卡片 */
+.user-card {
+    background: linear-gradient(135deg, #1c77ac 0%, #3a9bd9 100%);
+    color: white;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* 用户头像 */
+.user-avatar .avatar-circle {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border: 3px solid white;
+}
+
+/* 用户信息 */
+.user-info h1 {
+    font-size: 32px;
+    margin: 0 0 15px 0;
+    font-weight: bold;
+}
+
+.user-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 500px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* 个人中心区域 */
+.person-sections {
+    padding: 30px;
+}
+
+/* 每个区块 */
+.person-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-icon {
+    font-size: 24px;
+}
+
+.section-content {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.empty-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.empty-state h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.empty-state p {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* 按钮样式 */
+.action-btn {
+    background: #1c77ac;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #3a9bd9;
+    transform: translateY(-2px);
+}
+
+/* 收藏列表和历史列表 */
+.favorites-list,
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.favorite-item,
+.history-item {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s;
+}
+
+.favorite-item:hover,
+.history-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #1c77ac;
+}
+
+.restaurant-info h4,
+.history-info h4 {
+    margin: 0 0 8px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.restaurant-desc,
+.history-desc {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.restaurant-tag {
+    display: inline-block;
+    background: #e6f2ff;
+    color: #1c77ac;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+/* 列表按钮 */
+.remove-btn,
+.view-again-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.remove-btn {
+    background: #ffebee;
+    color: #e74c3c;
+    border: 1px solid #ffcdd2;
+}
+
+.remove-btn:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.view-again-btn {
+    background: #e6f2ff;
+    color: #1c77ac;
+    border: 1px solid #bbdefb;
+}
+
+.view-again-btn:hover {
+    background: #1c77ac;
+    color: white;
+}
+
+/* 设置列表 */
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid #e0e0e0;
+}
+
+.setting-item:hover {
+    background: #f5f9ff;
+    border-color: #bbdefb;
+    transform: translateX(5px);
+}
+
+.setting-icon {
+    font-size: 20px;
+    margin-right: 15px;
+    width: 24px;
+    text-align: center;
+}
+
+.setting-text {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+.setting-arrow {
+    font-size: 24px;
+    color: #999;
+    font-weight: bold;
+}
+
+/* 开关样式 */
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch label {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.toggle-switch label:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + label {
+    background-color: #1c77ac;
+}
+
+.toggle-switch input:checked + label:before {
+    transform: translateX(24px);
+}
+
+/* 退出登录区域 */
+.logout-section {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+}
+
+/* 模态框样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.modal-content h3 {
+    background: linear-gradient(135deg, #1c77ac 0%, #3a9bd9 100%);
+    color: white;
+    margin: 0;
+    padding: 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+.modal-input:focus {
+    border-color: #1c77ac;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(28, 119, 172, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.cancel-btn:hover {
+    background: #e0e0e0;
+}
+
+.confirm-btn {
+    background: #1c77ac;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #3a9bd9;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .person-container {
+        padding: 10px;
+    }
+    
+    .user-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    .user-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .person-sections {
+        padding: 20px;
+    }
+    
+    .favorite-item,
+    .history-item {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .remove-btn,
+    .view-again-btn {
+        align-self: flex-end;
+    }
+    
+    .setting-item {
+        padding: 15px;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-info h1 {
+        font-size: 24px;
+    }
+    
+    .section-title {
+        font-size: 20px;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-input {
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    .modal-btn {
+        padding: 10px;
+        font-size: 15px;
+    }
+}
+
+/* 键盘导航焦点样式 */
+*:focus {
+    outline: 2px solid #1c77ac;
+    outline-offset: 2px;
+}
+
+button:focus {
+    outline: 2px solid #1c77ac;
+    outline-offset: 3px;
+}
+
+input:focus {
+    outline: 2px solid #1c77ac;
+    outline-offset: 2px;
+}

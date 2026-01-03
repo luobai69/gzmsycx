@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食在广州 - 个人中心</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="person-page">
+    <div class="person-container">
+        <!-- 返回按钮 -->
+        <button class="back-btn" id="backBtn">
+            ← 返回主页
+        </button>
+        
+        <div class="person-content">
+            <!-- 用户信息卡片 -->
+            <div class="user-card" id="userCard">
+                <div class="user-avatar">
+                    <div class="avatar-circle">
+                        👤
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <h1 id="userName">加载中...</h1>
+                    <div class="user-details">
+                        <div class="detail-item">
+                            <span class="detail-label">注册时间：</span>
+                            <span class="detail-value" id="registerDate">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">会员等级：</span>
+                            <span class="detail-value" id="memberLevel">普通会员</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">已收藏餐厅：</span>
+                            <span class="detail-value" id="favoriteCount">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">历史访问：</span>
+                            <span class="detail-value" id="visitCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 功能区域 -->
+            <div class="person-sections">
+                <!-- 我的收藏 -->
+                <section class="person-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">❤️</span>
+                        我的收藏
+                    </h2>
+                    <div class="section-content">
+                        <div class="empty-state" id="favoritesEmpty">
+                            <div class="empty-icon">❤️</div>
+                            <h3>暂无收藏</h3>
+                            <p>您还没有收藏任何餐厅，快去探索美食吧！</p>
+                            <button class="action-btn" id="exploreBtn">去探索</button>
+                        </div>
+                        
+                        <!-- 收藏列表（初始隐藏，有数据时显示） -->
+                        <div class="favorites-list" id="favoritesList" style="display: none;">
+                            <div class="favorite-item">
+                                <div class="restaurant-info">
+                                    <h4>广州酒家</h4>
+                                    <p class="restaurant-desc">传统粤菜，百年老字号</p>
+                                    <span class="restaurant-tag">越秀区</span>
+                                    <span class="restaurant-tag">人均 ¥150</span>
+                                </div>
+                                <button class="remove-btn" data-id="1">移除</button>
+                            </div>
+                            <!-- 更多收藏项会通过JS动态添加 -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 浏览历史 -->
+                <section class="person-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">🕒</span>
+                        浏览历史
+                    </h2>
+                    <div class="section-content">
+                        <div class="empty-state" id="historyEmpty">
+                            <div class="empty-icon">🕒</div>
+                            <h3>暂无浏览记录</h3>
+                            <p>您还没有浏览过任何餐厅</p>
+                        </div>
+                        
+                        <!-- 历史列表（初始隐藏，有数据时显示） -->
+                        <div class="history-list" id="historyList" style="display: none;">
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>陶陶居</h4>
+                                    <p class="history-desc">浏览时间：2023-10-15 14:30</p>
+                                </div>
+                                <button class="view-again-btn" data-id="1">再次查看</button>
+                            </div>
+                            <!-- 更多历史项会通过JS动态添加 -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 账户设置 -->
+                <section class="person-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">⚙️</span>
+                        账户设置
+                    </h2>
+                    <div class="section-content">
+                        <div class="settings-list">
+                            <div class="setting-item" id="changePasswordBtn">
+                                <span class="setting-icon">🔐</span>
+                                <span class="setting-text">修改密码</span>
+                                <span class="setting-arrow">›</span>
+                            </div>
+                            
+                            <div class="setting-item" id="notificationSettings">
+                                <span class="setting-icon">🔔</span>
+                                <span class="setting-text">通知设置</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="notifications" checked>
+                                    <label for="notifications"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item" id="privacySettings">
+                                <span class="setting-icon">👁️</span>
+                                <span class="setting-text">隐私设置</span>
+                                <span class="setting-arrow">›</span>
+                            </div>
+                            
+                            <div class="setting-item" id="aboutApp">
+                                <span class="setting-icon">ℹ️</span>
+                                <span class="setting-text">关于应用</span>
+                                <span class="setting-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 退出登录 -->
+                <div class="logout-section">
+                    <button class="logout-btn" id="personLogoutBtn">
+                        🚪 退出登录
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 修改密码模态框 -->
+    <div class="modal-overlay" id="passwordModal" style="display: none;">
+        <div class="modal-content">
+            <h3>修改密码</h3>
+            <div class="modal-body">
+                <input type="password" class="modal-input" id="currentPassword" placeholder="当前密码">
+                <input type="password" class="modal-input" id="newPassword" placeholder="新密码（至少6位）">
+                <input type="password" class="modal-input" id="confirmPassword" placeholder="确认新密码">
+                <div class="modal-actions">
+                    <button class="modal-btn cancel-btn" id="cancelPasswordBtn">取消</button>
+                    <button class="modal-btn confirm-btn" id="confirmPasswordBtn">确认修改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/person.js"></script>
+</body>
+</html>
